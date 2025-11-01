@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  {% block head %}{% endblock %}
+
+</head>
+<body>
+    <!-- header -->
+     <header class="text-gray-600 body-font bg-yellow-500 text-white">
+  <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
+    <a href="{{url_for('home')}}" class="flex title-font font-medium items-center text-gray-900 mb-4 md:mb-0">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-10 h-10 text-white p-2 bg-yellow-500 rounded-full" viewBox="0 0 24 24">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+      </svg>
+      <span class="ml-3 text-xl text-white">MyLibrary.com</span>
+    </a>
+    <nav class="md:ml-auto flex flex-wrap items-center text-base justify-center">
+  <a href="{{url_for('home')}}" class="mr-5 hover:text-gray-900">Home</a>
+  <a href="{{url_for('customer_reg')}}" class="mr-5 hover:text-gray-900">Sign Up</a>
+  <a href="{{ url_for('login') }}" class="mr-5 hover:text-gray-900">Login</a>
+  <a href="{{ url_for('all_customers') }}" class="mr-5 hover:text-gray-900">All Customers</a>
+  <a href="{{ url_for('books') }}" class="mr-5 hover:text-gray-900">Books</a>
+  <a href="{{ url_for('our_collection') }}" class="mr-5 hover:text-gray-900">Our Collection</a>
+    </nav>
+    <button class="inline-flex items-center border-0 focus:outline-none bg-yellow-500 text-white p-3 hover:bg-orange-600 rounded text-base mt-4 md:mt-0">Dashboard
+      
+    </button>
+  </div>
+</header>
+<!-- header close -->
+ <!-- content -->
+  {% block content %}
+    
+  {% endblock content %}
+  <!-- content close -->
+
+  <!-- footer -->
+  <!-- footer -->
+<footer class="text-gray-600 body-font">
+  <div class="container px-5 py-20 mx-auto flex md:items-center lg:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
+    
+    <!-- Logo & About -->
+    <div class="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left">
+      <a href="{{ url_for('home') }}" class="flex title-font font-medium items-center md:justify-start justify-center text-gray-900">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" 
+             stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+             class="w-10 h-10 text-white p-2 bg-yellow-500 rounded-full" viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+        </svg>
+        <span class="ml-3 text-xl font-bold">LibraryManagement</span>
+      </a>
+      <p class="mt-2 text-sm text-gray-500">
+        A smart way to manage your books, track readers, and explore knowledge.
+      </p>
+    </div>
+
+    <!-- Links Section -->
+    <div class="flex-grow flex flex-wrap md:pl-20 -mb-10 md:mt-0 mt-10 md:text-left text-center">
+
+      <!-- Quick Links -->
+      <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">Quick Links</h2>
+        <nav class="list-none mb-10">
+          <li><a href="{{ url_for('home') }}" class="text-gray-600 hover:text-yellow-500">Home</a></li>
+          <li><a href="{{ url_for('customer_reg') }}" class="text-gray-600 hover:text-yellow-500">Register</a></li>
+          <li><a href="{{ url_for('login') }}" class="text-gray-600 hover:text-yellow-500">Login</a></li>
+          <li><a href="{{ url_for('all_customers') }}" class="text-gray-600 hover:text-yellow-500">Members</a></li>
+        </nav>
+      </div>
+
+      <!-- Resources -->
+      <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">Resources</h2>
+        <nav class="list-none mb-10">
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Digital Library</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">E-Books</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Audiobooks</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Research Papers</a></li>
+        </nav>
+      </div>
+
+      <!-- Support -->
+      <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">Support</h2>
+        <nav class="list-none mb-10">
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Help Center</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Contact Us</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">FAQ</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Privacy Policy</a></li>
+        </nav>
+      </div>
+
+      <!-- About -->
+      <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+        <h2 class="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">About</h2>
+        <nav class="list-none mb-10">
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">About Us</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Our Mission</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Events</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-yellow-500">Blog</a></li>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="bg-gray-100">
+    <div class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row">
+      <p class="text-gray-500 text-sm text-center sm:text-left">© 2025 LibraryManagement — All Rights Reserved</p>
+      <span class="inline-flex sm:ml-auto sm:mt-0 mt-2 justify-center sm:justify-start">
+       
+        <a href="https://x.com/yashvirsingh03?s=11" class="ml-3 text-gray-500 hover:text-yellow-500">
+          <!-- Twitter -->
+          <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" 
+               stroke-width="2" class="w-5 h-5" viewBox="0 0 24 24">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 
+                     10.66 0 013 4s-4 9 5 13a11.64 
+                     11.64 0 01-7 2c9 5 20 0 20-11.5
+                     a4.5 4.5 0 00-.08-.83A7.72 
+                     7.72 0 0023 3z"></path>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/yashvir_singh___?igsh=ZHBhcGo4b2M3dmQy&utm_source=qr" class="ml-3 text-gray-500 hover:text-yellow-500">
+          <!-- Instagram -->
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" 
+               stroke-linejoin="round" stroke-width="2" 
+               class="w-5 h-5" viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1112.63 8 
+                     4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/yashvir-singh-b3b2ab1a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" class="ml-3 text-gray-500 hover:text-yellow-500">
+          <!-- LinkedIn -->
+          <svg fill="currentColor" stroke="currentColor" stroke-linecap="round" 
+               stroke-linejoin="round" stroke-width="0" 
+               class="w-5 h-5" viewBox="0 0 24 24">
+            <path stroke="none" 
+                  d="M16 8a6 6 0 016 6v7h-4v-7
+                     a2 2 0 00-2-2 2 2 0 00-2 2v7h-4
+                     v-7a6 6 0 016-6zM2 9h4v12H2z">
+            </path>
+            <circle cx="4" cy="4" r="2" stroke="none"></circle>
+          </svg>
+        </a>
+      </span>
+    </div>
+  </div>
+</footer>
+<!-- footer close -->
